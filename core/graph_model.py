@@ -1,4 +1,4 @@
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 import networkx as nx
 
 
@@ -17,9 +17,18 @@ class SpatialGraphModel:
         """Menambahkan node dengan metadata spasial dan label."""
         self._graph.add_node(node_id, label=label, pos=tuple(pos))
 
-    def add_weighted_edge(self, u: int, v: int, weight: float):
-        """Menambahkan edge searah dengan bobot."""
-        self._graph.add_edge(u, v, weight=weight)
+    def add_weighted_edge(
+        self,
+        u: int,
+        v: int,
+        weight: float,
+        capacity: Optional[float] = None,
+    ):
+        """Menambahkan edge searah dengan bobot dan kapasitas opsional."""
+        attrs: Dict[str, Any] = {"weight": weight}
+        if capacity is not None:
+            attrs["capacity"] = capacity
+        self._graph.add_edge(u, v, **attrs)
 
     def update_edge_weight(self, u: int, v: int, new_weight: float) -> float:
         """Mengubah bobot edge dan mengembalikan bobot lama (old weight)."""
@@ -29,6 +38,15 @@ class SpatialGraphModel:
         old_weight = self._graph[u][v].get("weight", 1.0)
         self._graph[u][v]["weight"] = new_weight
         return old_weight
+
+    def update_edge_capacity(self, u: int, v: int, new_capacity: float) -> float:
+        """Mengubah kapasitas edge dan mengembalikan kapasitas lama (old capacity)."""
+        if not self._graph.has_edge(u, v):
+            raise KeyError(f"Edge ({u}, {v}) tidak ditemukan dalam graf.")
+
+        old_capacity = self._graph[u][v].get("capacity", self._graph[u][v].get("weight", 1.0))
+        self._graph[u][v]["capacity"] = new_capacity
+        return old_capacity
 
     def get_node_label(self, node_id: int) -> str:
         """Helper membumi untuk mendapatkan nama tempat dari label node."""
@@ -52,7 +70,12 @@ class SpatialGraphModel:
                 for n, d in self._graph.nodes(data=True)
             ],
             "edges": [
-                {"from": u, "to": v, "weight": d.get("weight", 1.0)}
+                {
+                    "from": u,
+                    "to": v,
+                    "weight": d.get("weight", 1.0),
+                    **({"capacity": d["capacity"]} if "capacity" in d else {}),
+                }
                 for u, v, d in self._graph.edges(data=True)
             ],
         }

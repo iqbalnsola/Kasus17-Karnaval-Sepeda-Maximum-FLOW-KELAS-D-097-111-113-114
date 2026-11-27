@@ -58,12 +58,18 @@ class SimulationRunner:
     def attach(self, observer: SimulationObserver) -> None:
         self.observers.append(observer)
 
+    @staticmethod
+    def _unpack_solver_output(raw_output: Any) -> Tuple[List[int], float]:
+        if isinstance(raw_output, tuple) and len(raw_output) == 2:
+            return raw_output[0], float(raw_output[1])
+        return [], float(raw_output)
+
     def execute(self) -> SimulationResult:
         start_node = self.plan["start_node"]
         goal_node = self.plan["goal_node"]
 
         t_start = time.perf_counter()
-        path, cost = self.solver.run(start_node, goal_node)
+        path, cost = self._unpack_solver_output(self.solver.run(start_node, goal_node))
         initial_elapsed_ms = (time.perf_counter() - t_start) * 1000
 
         result = SimulationResult(
@@ -92,21 +98,27 @@ class SimulationRunner:
         self, event: Dict[str, Any], start_node: int, goal_node: int
     ) -> RerouteResult:
         target_edge = tuple(event["target_edge"])
-        event_data = {
+        event_data: Dict[str, Any] = {
+            "type": event.get("type"),
             "edge": target_edge,
-            "new_weight": event["new_weight"],
             "start": start_node,
             "goal": goal_node,
         }
+        if "new_weight" in event:
+            event_data["new_weight"] = event["new_weight"]
+        if "new_capacity" in event:
+            event_data["new_capacity"] = event["new_capacity"]
+
+        new_value = float(event.get("new_weight", event.get("new_capacity", 0.0)))
 
         t_start = time.perf_counter()
-        path, cost = self.solver.handle_dynamic_event(event_data)
+        path, cost = self._unpack_solver_output(self.solver.handle_dynamic_event(event_data))
         elapsed_ms = (time.perf_counter() - t_start) * 1000
 
         return RerouteResult(
             description=event.get("description", ""),
             target_edge=target_edge,
-            new_weight=event["new_weight"],
+            new_weight=new_value,
             path=path,
             cost=cost,
             elapsed_ms=elapsed_ms,
