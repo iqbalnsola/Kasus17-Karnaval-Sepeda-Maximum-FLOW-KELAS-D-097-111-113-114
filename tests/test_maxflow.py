@@ -196,3 +196,11 @@ def test_sink_tak_terjangkau(nama):
     solver, flow = jalankan(nama, [(0, 1, 5), (2, 3, 4)], 4, 0, 3)
     assert flow == 0
     assert kapasitas_cut(solver) == 0
+
+# -- LOG TRACE
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_log_augmentasi_mencatat_bottleneck(nama):
+    solver, flow = jalankan(nama, CLRS, 6, 0, 5)
+    log = [x for x in solver.delta_logs if x["event_type"] == "AUGMENTING_PATH_FOUND"]
+    assert len(log) == solver.augmentation_count
+    assert sum(x["mutations"]["bottleneck"] for x in log) == pytest.approx(flow)
