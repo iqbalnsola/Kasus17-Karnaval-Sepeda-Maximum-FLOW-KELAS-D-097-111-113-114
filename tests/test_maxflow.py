@@ -83,3 +83,17 @@ def test_alias_maxflow_mengarah_ke_dinic():
 def test_clrs_bernilai_23(nama):
     _, flow = jalankan(nama, CLRS, 6, 0, 5)
     assert flow == 23
+
+# -- PEMBATALAN ALIRAN
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_aliran_lama_dibatalkan_lewat_edge_balik(nama):
+    _, flow = jalankan(nama, PEMBATALAN, 6, 0, 5)
+    assert flow == 2
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+@pytest.mark.parametrize("seed", range(40))
+def test_graf_besar_sama_dengan_networkx(nama, seed):
+    n, edges = graf_acak(seed, n=16, p=0.25)
+    solver, flow = jalankan(nama, edges, n, 0, n - 1)
+    assert flow == pytest.approx(oracle(solver.graph, n, 0, n - 1))
