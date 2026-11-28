@@ -113,3 +113,11 @@ def test_min_cut_memisahkan_source_dan_sink(nama, seed):
     n, edges = graf_acak(seed)
     solver, _ = jalankan(nama, edges, n, 0, n - 1)
     assert not terhubung(solver.graph, set(solver.min_cut_edges), 0, n - 1)
+
+# -- PERBANDINGAN ALGORITMA
+@pytest.mark.parametrize("seed", range(30))
+def test_ford_fulkerson_sama_dengan_dinic(seed):
+    n, edges = graf_acak(seed)
+    _, a = jalankan("ford_fulkerson", edges, n, 0, n - 1)
+    _, b = jalankan("dinic", edges, n, 0, n - 1)
+    assert a == pytest.approx(b)
