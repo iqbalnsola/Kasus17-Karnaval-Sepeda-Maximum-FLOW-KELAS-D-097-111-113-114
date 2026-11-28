@@ -204,3 +204,19 @@ def test_log_augmentasi_mencatat_bottleneck(nama):
     log = [x for x in solver.delta_logs if x["event_type"] == "AUGMENTING_PATH_FOUND"]
     assert len(log) == solver.augmentation_count
     assert sum(x["mutations"]["bottleneck"] for x in log) == pytest.approx(flow)
+
+# -- SKENARIO KASUS 17
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_skenario_kasus_17_melalui_runner(nama):
+    loader = ScenarioLoader(YAML_KASUS_17)
+    model = loader.build_graph_model()
+    plan = loader.get_execution_plan()
+    n = max(model.nx_graph.nodes) + 1
+    s, t = plan["start_node"], plan["goal_node"]
+    sebelum = oracle(model.nx_graph, n, s, t)
+    solver = AlgorithmRegistry.create(nama, model)
+    hasil = SimulationRunner(solver, plan, loader.get_metadata()).execute()
+    assert hasil.initial_cost == pytest.approx(sebelum)
+    assert len(hasil.reroutes) == len(plan["events"])
+    assert hasil.reroutes[-1].cost == pytest.approx(oracle(model.nx_graph, n, s, t))
+    assert hasil.reroutes[-1].cost <= hasil.initial_cost
