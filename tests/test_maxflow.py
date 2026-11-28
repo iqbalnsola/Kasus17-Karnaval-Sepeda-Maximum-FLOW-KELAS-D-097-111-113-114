@@ -176,3 +176,16 @@ def test_event_pada_edge_yang_tidak_ada(nama):
     solver, _ = jalankan(nama, CLRS, 6, 0, 5)
     with pytest.raises(KeyError):
         kirim_event(solver, (5, 0), 3, 0, 5)
+
+# -- KAPASITAS NOL
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_kapasitas_nol_pada_satu_satunya_jalur(nama):
+    _, flow = jalankan(nama, [(0, 1, 0), (1, 2, 7)], 3, 0, 2)
+    assert flow == 0
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_kapasitas_nol_tidak_menghalangi_jalur_lain(nama):
+    edges = [(0, 1, 0), (1, 3, 5), (0, 2, 6), (2, 3, 4)]
+    _, flow = jalankan(nama, edges, 4, 0, 3)
+    assert flow == 4
