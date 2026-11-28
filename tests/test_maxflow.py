@@ -189,3 +189,10 @@ def test_kapasitas_nol_tidak_menghalangi_jalur_lain(nama):
     edges = [(0, 1, 0), (1, 3, 5), (0, 2, 6), (2, 3, 4)]
     _, flow = jalankan(nama, edges, 4, 0, 3)
     assert flow == 4
+
+# -- SINK TAK TERJANGKAU
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_sink_tak_terjangkau(nama):
+    solver, flow = jalankan(nama, [(0, 1, 5), (2, 3, 4)], 4, 0, 3)
+    assert flow == 0
+    assert kapasitas_cut(solver) == 0
