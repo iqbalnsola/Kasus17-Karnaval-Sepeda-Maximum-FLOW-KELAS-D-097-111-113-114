@@ -97,3 +97,19 @@ def test_graf_besar_sama_dengan_networkx(nama, seed):
     n, edges = graf_acak(seed, n=16, p=0.25)
     solver, flow = jalankan(nama, edges, n, 0, n - 1)
     assert flow == pytest.approx(oracle(solver.graph, n, 0, n - 1))
+
+# -- MIN CUT
+@pytest.mark.parametrize("nama", ALGORITMA)
+@pytest.mark.parametrize("seed", range(20))
+def test_min_cut_sama_dengan_max_flow(nama, seed):
+    n, edges = graf_acak(seed)
+    solver, flow = jalankan(nama, edges, n, 0, n - 1)
+    assert kapasitas_cut(solver) == pytest.approx(flow)
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+@pytest.mark.parametrize("seed", range(20))
+def test_min_cut_memisahkan_source_dan_sink(nama, seed):
+    n, edges = graf_acak(seed)
+    solver, _ = jalankan(nama, edges, n, 0, n - 1)
+    assert not terhubung(solver.graph, set(solver.min_cut_edges), 0, n - 1)
