@@ -121,3 +121,58 @@ def test_ford_fulkerson_sama_dengan_dinic(seed):
     _, a = jalankan("ford_fulkerson", edges, n, 0, n - 1)
     _, b = jalankan("dinic", edges, n, 0, n - 1)
     assert a == pytest.approx(b)
+
+# -- EVENT DINAMIS
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_event_menurunkan_kapasitas_pada_clrs(nama):
+    solver, _ = jalankan(nama, CLRS, 6, 0, 5)
+    assert kirim_event(solver, (3, 5), 7, 0, 5) == 11
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_event_di_luar_min_cut_tidak_mengubah_flow(nama):
+    solver, _ = jalankan(nama, CLRS, 6, 0, 5)
+    assert kirim_event(solver, (3, 5), 30, 0, 5) == 23
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+@pytest.mark.parametrize("seed", range(30))
+def test_event_tunggal_acak_sama_dengan_networkx(nama, seed):
+    n, edges = graf_acak(seed)
+    rnd = random.Random(seed + 1000)
+    u, v, _ = rnd.choice(edges)
+    solver, _ = jalankan(nama, edges, n, 0, n - 1)
+    flow = kirim_event(solver, (u, v), rnd.randint(0, 25), 0, n - 1)
+    assert flow == pytest.approx(oracle(solver.graph, n, 0, n - 1))
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+@pytest.mark.parametrize("seed", range(30))
+def test_event_beruntun_sama_dengan_networkx(nama, seed):
+    n, edges = graf_acak(seed)
+    rnd = random.Random(seed + 2000)
+    solver, _ = jalankan(nama, edges, n, 0, n - 1)
+    for _ in range(4):
+        u, v, _ = rnd.choice(edges)
+        flow = kirim_event(solver, (u, v), rnd.randint(0, 25), 0, n - 1)
+        assert flow == pytest.approx(oracle(solver.graph, n, 0, n - 1))
+
+
+@pytest.mark.parametrize("seed", range(30))
+def test_dinic_inkremental_sama_dengan_ford_fulkerson_rekomputasi(seed):
+    n, edges = graf_acak(seed)
+    rnd = random.Random(seed + 3000)
+    u, v, _ = rnd.choice(edges)
+    kapasitas_baru = rnd.randint(0, 25)
+    ff, _ = jalankan("ford_fulkerson", edges, n, 0, n - 1)
+    dn, _ = jalankan("dinic", edges, n, 0, n - 1)
+    a = kirim_event(ff, (u, v), kapasitas_baru, 0, n - 1)
+    b = kirim_event(dn, (u, v), kapasitas_baru, 0, n - 1)
+    assert a == pytest.approx(b)
+
+
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_event_pada_edge_yang_tidak_ada(nama):
+    solver, _ = jalankan(nama, CLRS, 6, 0, 5)
+    with pytest.raises(KeyError):
+        kirim_event(solver, (5, 0), 3, 0, 5)
