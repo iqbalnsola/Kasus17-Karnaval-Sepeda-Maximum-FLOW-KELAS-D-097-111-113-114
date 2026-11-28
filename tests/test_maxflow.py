@@ -77,3 +77,9 @@ def test_registry_memuat_ford_fulkerson_dan_dinic():
 
 def test_alias_maxflow_mengarah_ke_dinic():
     assert AlgorithmRegistry.resolve("maxflow") == "dinic"
+
+# -- CLRS
+@pytest.mark.parametrize("nama", ALGORITMA)
+def test_clrs_bernilai_23(nama):
+    _, flow = jalankan(nama, CLRS, 6, 0, 5)
+    assert flow == 23
