@@ -1,0 +1,79 @@
+import random
+from collections import deque
+
+import networkx as nx
+import pytest
+
+from algorithms.registry import AlgorithmRegistry
+from cases.scenario_loader import ScenarioLoader
+from config.settings import CASES_DIR
+from core.graph_model import SpatialGraphModel
+from core.simulation_runner import SimulationRunner
+
+ALGORITMA = ["ford_fulkerson", "dinic"]
+CLRS = [(0, 1, 16), (0, 2, 13), (1, 3, 12), (2, 1, 4), (2, 4, 14),
+        (3, 2, 9), (3, 5, 20), (4, 3, 7), (4, 5, 4)]
+PEMBATALAN = [(0, 1, 1), (1, 2, 1), (2, 5, 1), (1, 3, 1), (3, 5, 1), (0, 4, 1), (4, 2, 1)]
+YAML_KASUS_17 = CASES_DIR / "case_17_karnaval_sepeda.yaml"
+
+
+# -- HELPER
+def bangun_model(edges, n):
+    model = SpatialGraphModel()
+    for i in range(n):
+        model.add_spatial_node(i, label=f"N{i}", pos=(float(i), 0.0))
+    for u, v, c in edges:
+        model.add_weighted_edge(u, v, weight=1.0, capacity=c)
+    return model
+
+
+def jalankan(nama, edges, n, s, t):
+    solver = AlgorithmRegistry.create(nama, bangun_model(edges, n))
+    flow = solver.run(s, t)
+    return solver, flow
+
+
+def kirim_event(solver, edge, kapasitas_baru, s, t):
+    return solver.handle_dynamic_event(
+        {"edge": tuple(edge), "new_capacity": kapasitas_baru, "start": s, "goal": t}
+    )
+
+
+def graf_acak(seed, n=9, p=0.35):
+    rnd = random.Random(seed)
+    edges = [(u, v, rnd.randint(1, 20)) for u in range(n) for v in range(n)
+             if u != v and rnd.random() < p]
+    return n, edges
+
+
+def oracle(graph, n, s, t):
+    g = nx.DiGraph()
+    g.add_nodes_from(range(n))
+    for u, v, d in graph.edges(data=True):
+        g.add_edge(u, v, capacity=d["capacity"])
+    return nx.maximum_flow_value(g, s, t)
+
+
+def kapasitas_cut(solver):
+    return sum(solver._edge_capacity(u, v) for u, v in solver.min_cut_edges)
+
+
+def terhubung(graph, dihapus, s, t):
+    lihat, q = {s}, deque([s])
+    while q:
+        u = q.popleft()
+        for v in graph.successors(u):
+            if (u, v) not in dihapus and v not in lihat:
+                lihat.add(v)
+                q.append(v)
+    return t in lihat
+
+
+# -- REGISTRY
+def test_registry_memuat_ford_fulkerson_dan_dinic():
+    assert "ford_fulkerson" in AlgorithmRegistry.available()
+    assert "dinic" in AlgorithmRegistry.available()
+
+
+def test_alias_maxflow_mengarah_ke_dinic():
+    assert AlgorithmRegistry.resolve("maxflow") == "dinic"
