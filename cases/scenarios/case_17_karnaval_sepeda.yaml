@@ -1,56 +1,80 @@
 case_id: "case_17_karnaval_sepeda"
-title: "Evakuasi Darurat: Bottleneck Konvoi Karnaval Sepeda Hias"
-description: "Skenario evakuasi N=5 berbasis Maximum Flow. Konvoi anak-anak karnaval sepeda hias memadati lorong utama (Edge 1 -> 3), menekan kapasitas efektif throughput aliran evakuasi."
+title: "Max-Flow Karnaval Sepeda Hias Karanganyar HUT RI ke-78: Alun-alun ke Stadion R.M. Said"
+description: >
+  Graf gabungan 3 rute karnaval (Jumat 18 Agustus 2023, ~1.500 peserta) dari Alun-alun Karanganyar
+  ke Stadion R.M. Said. Satu simpul = satu belokan/titik tujuan dari node_rute.csv; titik berjarak
+  <=25 m digabung. weight = jarak (meter). capacity = sepeda/menit, rumus dan asumsi lengkap di
+  docs/justifikasi_kapasitas.md. Dua fokus akar masalah: (1) hiasan besar menyempitkan lebar
+  efektif jalan (w_lajur 1,18 m) sehingga kapasitas Cipto Mangun Kusumo ~4 m hanya 60/menit;
+  (2) atraksi di depan panggung kehormatan Rumdin Bupati (edge 7->8, Jl. Lawu) menurunkan
+  kapasitas efektif karena waktu henti.
 
+# pos = koordinat lokal (meter) terhadap node 0: [timur, utara]
 nodes:
-  - id: 0
-    label: "Kompleks Sekolah (Source / Start)"
-    pos: [0.0, 0.0]
-  - id: 1
-    label: "Jalan Karnaval Barat"
-    pos: [5.0, 5.0]
-  - id: 2
-    label: "Jalan Lapangan Timur"
-    pos: [5.0, -5.0]
-  - id: 3
-    label: "Simpul Pintu Gerbang Utama"
-    pos: [10.0, 0.0]
-  - id: 4
-    label: "Zona Safe Zone (Sink / Goal)"
-    pos: [15.0, 0.0]
+  - {id: 0,  label: "Alun-alun Karanganyar (Source)",             pos: [0.0, 0.0]}
+  - {id: 1,  label: "Belokan pertama (percabangan 3 rute)",       pos: [73.4, -20.2]}
+  - {id: 2,  label: "R1: belok kanan",                            pos: [99.1, 61.1]}
+  - {id: 3,  label: "R1: belok kanan (Dinas Pendidikan-Samanhudi)", pos: [514.5, -84.3]}
+  - {id: 4,  label: "R1: belok kiri (Mie Plus-Plus)",             pos: [505.4, -118.5]}
+  - {id: 5,  label: "R1: Jl. Nyi Ageng Karang",                   pos: [1142.9, -273.9]}
+  - {id: 6,  label: "Masuk Jl. Lawu (R1 dan R2 bertemu)",         pos: [1161.6, -228.3]}
+  - {id: 7,  label: "Jl. Lawu: R3 bergabung (3 rute)",            pos: [1454.1, -347.5]}
+  - {id: 8,  label: "Ujung Jl. Lawu (percabangan)",               pos: [1954.3, -359.8]}
+  - {id: 9,  label: "Awal Jl. Cipto Mangun Kusumo",               pos: [1991.5, -254.0]}
+  - {id: 10, label: "Cipto Mangun Kusumo: belok kiri",            pos: [2059.9, -274.4]}
+  - {id: 11, label: "Menuju stadion: belok kanan",                pos: [2138.0, -71.5]}
+  - {id: 12, label: "Gerbang stadion: belok kanan",               pos: [2173.3, -84.9]}
+  - {id: 13, label: "Stadion R.M. Said (Sink / Finish)",          pos: [2187.1, -162.3]}
+  - {id: 14, label: "R2: belok kanan",                            pos: [121.4, 131.1]}
+  - {id: 15, label: "R2: masuk Jl. Lawu bagian barat",            pos: [434.5, 25.1]}
+  - {id: 16, label: "R2: Jl. Tentara Pelajar",                    pos: [2034.8, -395.3]}
+  - {id: 17, label: "R3: belok kiri",                             pos: [33.2, -143.6]}
+  - {id: 18, label: "R3: keep right di fork",                     pos: [370.5, -215.6]}
+  - {id: 19, label: "R3: Jl. Sukoharjo-Karanganyar",              pos: [1409.6, -443.2]}
 
+# capacity = n x (60 v / s), v=1,5 m/dtk, s=3,0 m -> 30 sepeda/menit per lajur
+# n = floor((W_jalan - 1,0) / 1,18)
 edges:
-  - from: 0
-    to: 1
-    weight: 1.0
-    capacity: 18.0
-  - from: 0
-    to: 2
-    weight: 1.0
-    capacity: 12.0
-  - from: 1
-    to: 3
-    weight: 1.0
-    capacity: 15.0
-  - from: 2
-    to: 3
-    weight: 1.0
-    capacity: 10.0
-  - from: 1
-    to: 2
-    weight: 1.0
-    capacity: 5.0
-  - from: 3
-    to: 4
-    weight: 1.0
-    capacity: 25.0
+  # Ruas keluar Alun-alun, dipakai 3 rute. W=18 m -> n=14
+  - {from: 0,  to: 1,  weight: 76,   capacity: 420}
+  # Lengan Rute 1 (asumsi Palur-Karanganyar, W=18 m -> n=14)
+  - {from: 1,  to: 2,  weight: 86,   capacity: 420}
+  - {from: 2,  to: 3,  weight: 440,  capacity: 420}
+  - {from: 3,  to: 4,  weight: 36,   capacity: 420}
+  - {from: 4,  to: 5,  weight: 656,  capacity: 420}
+  # Nyi Ageng Karang, W=6 m (asumsi) -> n=4
+  - {from: 5,  to: 6,  weight: 50,   capacity: 120}
+  # Lengan Rute 2 (asumsi Raya Papahan, W=4,3 m -> n=2)
+  - {from: 1,  to: 14, weight: 160,  capacity: 60}
+  - {from: 14, to: 15, weight: 331,  capacity: 60}
+  # Jl. Lawu, W=17 m -> n=13 (R2 masuk dari barat)
+  - {from: 15, to: 6,  weight: 790,  capacity: 390}
+  # Lengan Rute 3 (Sukoharjo-Karanganyar, W=12,4 m -> n=9)
+  - {from: 1,  to: 17, weight: 130,  capacity: 270}
+  - {from: 17, to: 18, weight: 345,  capacity: 270}
+  - {from: 18, to: 19, weight: 1066, capacity: 270}
+  - {from: 19, to: 7,  weight: 99,   capacity: 270}
+  # Jl. Lawu, W=17 m -> n=13
+  - {from: 6,  to: 7,  weight: 320,  capacity: 390}
+  # Leher Jl. Lawu dipakai 3 rute; lokasi event atraksi
+  - {from: 7,  to: 8,  weight: 510,  capacity: 390}
+  # Konektor ke Cipto dan Jl. Tentara Pelajar, W=6 m (asumsi) -> n=4
+  - {from: 8,  to: 9,  weight: 113,  capacity: 120}
+  - {from: 8,  to: 16, weight: 99,   capacity: 120}
+  - {from: 16, to: 9,  weight: 136,  capacity: 120}
+  # Cipto Mangun Kusumo W=4 m -> n=2; ruas menuju stadion diasumsikan sama
+  - {from: 9,  to: 10, weight: 71,   capacity: 60}
+  - {from: 10, to: 11, weight: 218,  capacity: 60}
+  - {from: 11, to: 12, weight: 38,   capacity: 60}
+  - {from: 12, to: 13, weight: 104,  capacity: 60}
 
 execution_plan:
   start_node: 0
-  goal_node: 4
+  goal_node: 13
   events:
     - step: 1
       type: "DYNAMIC_EDGE_CAPACITY"
-      target_edge: [1, 3]
-      new_capacity: 2.0
-      description: "Konvoi Karnaval Sepeda Hias memadati Jalan Karnaval Barat (Edge 1 -> 3), kapasitas tercekik hebat dari 15 menjadi 2 unit/detik!"
+      target_edge: [7, 8]
+      # C_event = N_slot x 60 / t_stop = 5 x 60 / 10 = 30 sepeda/menit (turun dari 390)
+      new_capacity: 30.0
+      description: "Atraksi di depan panggung kehormatan Rumdin Bupati: peserta berhenti tampil di Jl. Lawu (7->8), kapasitas efektif turun dari 390 menjadi 30 sepeda/menit"
