@@ -1,0 +1,127 @@
+{
+  "metadata": {
+    "case_id": "case_17_karnaval_sepeda",
+    "title": "Max-Flow Karnaval Sepeda Hias Karanganyar HUT RI ke-78: Alun-alun ke Stadion R.M. Said",
+    "description": "Graf gabungan 3 rute karnaval (Jumat 18 Agustus 2023, ~1.500 peserta) dari Alun-alun Karanganyar ke Stadion R.M. Said. Satu simpul = satu belokan/titik tujuan dari node_rute.csv; titik berjarak <=25 m digabung. weight = jarak (meter). capacity = sepeda/menit, rumus dan asumsi lengkap di docs/justifikasi_kapasitas.md. Dua fokus akar masalah: (1) hiasan besar menyempitkan lebar efektif jalan (w_lajur 1,18 m) sehingga kapasitas Cipto Mangun Kusumo ~4 m hanya 60/menit; (2) atraksi di depan panggung kehormatan Rumdin Bupati (edge 7->8, Jl. Lawu) menurunkan kapasitas efektif karena waktu henti.\n"
+  },
+  "algorithm": "Dinic",
+  "source": 0,
+  "sink": 13,
+  "before_event": {
+    "max_flow": 60.0,
+    "min_cut_capacity": 60.0,
+    "min_cut_equals_max_flow": true,
+    "min_cut_edges": [
+      [
+        9,
+        10
+      ]
+    ],
+    "augmentations": 1,
+    "elapsed_ms": 0.3351,
+    "saturated_edges": [
+      [
+        1,
+        14
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        10,
+        11
+      ],
+      [
+        11,
+        12
+      ],
+      [
+        12,
+        13
+      ],
+      [
+        14,
+        15
+      ]
+    ],
+    "edge_flows": {
+      "0->1": 60.0,
+      "1->2": 0.0,
+      "1->14": 60.0,
+      "1->17": 0.0,
+      "2->3": 0.0,
+      "3->4": 0.0,
+      "4->5": 0.0,
+      "5->6": 0.0,
+      "6->7": 60.0,
+      "7->8": 60.0,
+      "8->9": 60.0,
+      "8->16": 0.0,
+      "9->10": 60.0,
+      "10->11": 60.0,
+      "11->12": 60.0,
+      "12->13": 60.0,
+      "14->15": 60.0,
+      "15->6": 60.0,
+      "16->9": 0.0,
+      "17->18": 0.0,
+      "18->19": 0.0,
+      "19->7": 0.0
+    }
+  },
+  "events": [
+    {
+      "description": "Atraksi di depan panggung kehormatan Rumdin Bupati: peserta berhenti tampil di Jl. Lawu (7->8), kapasitas efektif turun dari 390 menjadi 30 sepeda/menit",
+      "edge": [
+        7,
+        8
+      ],
+      "old_capacity": 390.0,
+      "new_capacity": 30.0,
+      "result": {
+        "max_flow": 30.0,
+        "min_cut_capacity": 30.0,
+        "min_cut_equals_max_flow": true,
+        "min_cut_edges": [
+          [
+            7,
+            8
+          ]
+        ],
+        "augmentations": 0,
+        "elapsed_ms": 0.1055,
+        "saturated_edges": [
+          [
+            7,
+            8
+          ]
+        ],
+        "edge_flows": {
+          "0->1": 30.0,
+          "1->2": 0.0,
+          "1->14": 30.0,
+          "1->17": 0.0,
+          "2->3": 0.0,
+          "3->4": 0.0,
+          "4->5": 0.0,
+          "5->6": 0.0,
+          "6->7": 30.0,
+          "7->8": 30.0,
+          "8->9": 30.0,
+          "8->16": 0.0,
+          "9->10": 30.0,
+          "10->11": 30.0,
+          "11->12": 30.0,
+          "12->13": 30.0,
+          "14->15": 30.0,
+          "15->6": 30.0,
+          "16->9": 0.0,
+          "17->18": 0.0,
+          "18->19": 0.0,
+          "19->7": 0.0
+        }
+      }
+    }
+  ]
+}

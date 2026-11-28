@@ -1,0 +1,4 @@
+algoritma,strategi,flow_sebelum,flow_sesudah,augmentasi_event,waktu_event_ms,optimum_global,sama_dgn_optimum
+ford_fulkerson,rekomputasi dari nol,60.0,30.0,1,0.1828,30.0,True
+dinic,rekomputasi dari nol,60.0,30.0,1,0.1901,30.0,True
+dinic,inkremental (lanjut flow lama),60.0,30.0,0,0.0809,30.0,True
