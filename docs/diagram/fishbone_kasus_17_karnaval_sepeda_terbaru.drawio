@@ -1,0 +1,166 @@
+<mxfile host="app.diagrams.net" agent="Hermes">
+  <diagram id="fishbone-karnaval" name="Fishbone Kasus 17 Karnaval Sepeda">
+    <mxGraphModel dx="1414" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeWidth=1;align=center;verticalAlign=middle;fontSize=15;fontFamily=Helvetica;" value="&lt;b&gt;FISHBONE DIAGRAM-KASUS 17: KARNAVAL SEPEDA MAXIMUM FLOW&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size: 11px; font-weight: normal;&quot;&gt;Analisis Akar Penyebab Bottleneck &amp;amp; Penurunan Kapasitas Aliran Massa Berdasarkan Berita Karnaval Sepeda Hias Karanganyar HUT RI ke-78&lt;/font&gt;" vertex="1">
+          <mxGeometry height="60" width="879" x="340" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="3" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);fillColor=light-dark(transparent,#000000);endFill=1;endSize=6;startSize=1;sourcePerimeterSpacing=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="348.75" y="430" as="sourcePoint" />
+            <mxPoint x="1080" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2.5;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;strokeColor=none;fillColor=none;" value="&lt;b&gt;MAN (Manusia &amp; Peserta)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="14.5" width="180" x="355" y="138.92999999999998" as="geometry" />
+        </mxCell>
+        <mxCell id="6" edge="1" parent="1" style="endArrow=blockThin;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=1;startSize=1;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="459" y="155.43" as="sourcePoint" />
+            <mxPoint x="660" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" source="8" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;exitX=0;exitY=1;exitDx=0;exitDy=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="331.5" y="228.42999999999998" as="sourcePoint" />
+            <mxPoint x="511.5" y="228.42999999999998" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;strokeColor=none;" value="&lt;b&gt;Volume Peserta Masif:&lt;/b&gt;&lt;br&gt;1.500+ pesepeda dari OPD, BUMD &amp; sekolah memadati jalan" vertex="1">
+          <mxGeometry height="38" width="165" x="340" y="191.26" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="386" y="304.43" as="sourcePoint" />
+            <mxPoint x="566" y="304.43" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Penonton Meluber ke Jalan:&lt;/b&gt;&lt;br&gt;Warga berdiri di badan Jl. Lawu, memangkas lebar efektif" vertex="1">
+          <mxGeometry height="38" width="165" x="390" y="266.26" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="450" y="390" as="sourcePoint" />
+            <mxPoint x="630" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Disparitas Kecepatan Kayuh:&lt;/b&gt;&lt;br&gt;Anak-anak mengayuh lambat vs dewasa cepat picu antrean" vertex="1">
+          <mxGeometry height="38" width="152.5" x="444.75" y="342.25" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=1;startSize=1;labelBackgroundColor=default;fontSize=10;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="780" y="157" as="sourcePoint" />
+            <mxPoint x="980" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;fontColor=light-dark(#0F172A,#000000);startSize=1;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="650" y="240" as="sourcePoint" />
+            <mxPoint x="840" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;startSize=1;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="710" y="308.5" as="sourcePoint" />
+            <mxPoint x="890" y="308.5" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;html=1;fillColor=none;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#1E293B;spacingLeft=6;spacingRight=6;strokeWidth=1;strokeColor=none;" value="&lt;b&gt;Mobil Pengiring Lambat:&lt;/b&gt;&lt;br&gt;Pick-up sound &amp; mobil hias official membatasi laju aliran" vertex="1">
+          <mxGeometry height="38" width="141.25" x="700" y="269" as="geometry" />
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;startSize=1;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="765" y="384.25" as="sourcePoint" />
+            <mxPoint x="945" y="384.25" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;html=1;rounded=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;strokeColor=none;fillColor=none;fillStyle=auto;" value="&lt;b&gt;Manuverabilitas Kaku:&lt;/b&gt;&lt;br&gt;Sepeda hias sulit bermanuver saat jalur menyempit" vertex="1">
+          <mxGeometry height="38" width="152.5" x="760" y="342.25" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2.5;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fillColor=none;strokeColor=none;" value="&lt;b&gt;METHOD (Tata Kelola Arus)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="23" width="165" x="383" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=1;startSize=1;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="469.5" y="690" as="sourcePoint" />
+            <mxPoint x="660" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="343" y="615" as="sourcePoint" />
+            <mxPoint x="523" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="24" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=2.5;" value="&lt;b&gt;Titik Henti Display / Panggung:&lt;/b&gt;&lt;br&gt;Atraksi di Rumdin Bupati ciptakan shockwave kemacetan" vertex="1">
+          <mxGeometry height="38" width="165" x="333" y="619" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="398" y="540" as="sourcePoint" />
+            <mxPoint x="578" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" parent="1" style="text;html=1;fillColor=none;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;fontColor=#1E293B;spacingLeft=6;spacingRight=6;strokeWidth=1;strokeColor=none;" value="&lt;b&gt;Pelepasan Minim Interval:&lt;/b&gt;&lt;br&gt;Start tanpa interval/batching gap waktu antar kelompok" vertex="1">
+          <mxGeometry height="38" width="152.5" x="391.75" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;startSize=1;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="453" y="465" as="sourcePoint" />
+            <mxPoint x="633" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Ketiadaan Jalur Bypass:&lt;/b&gt;&lt;br&gt;Tidak ada pemisahan rute keluar peserta yang sudah selesai" vertex="1">
+          <mxGeometry height="38" width="165" x="448" y="469" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="rounded=1;whiteSpace=wrap;html=1;strokeWidth=2.5;align=center;verticalAlign=middle;fontFamily=Helvetica;fontSize=12;fillColor=none;strokeColor=none;" value="&lt;b&gt;ENVIRONMENT (Kondisi Spasial)&lt;/b&gt;" vertex="1">
+          <mxGeometry height="23" width="205" x="661.25" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" style="endArrow=block;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=1;startSize=1;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="792" y="692" as="sourcePoint" />
+            <mxPoint x="980" y="430" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="666.25" y="615" as="sourcePoint" />
+            <mxPoint x="846.25" y="615" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="32" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Penyempitan Geometri Jalan:&lt;/b&gt;&lt;br&gt;Funnel effect dari jalan protokol luas ke gerbang sempit stadion" vertex="1">
+          <mxGeometry height="38" width="165" x="661.25" y="617" as="geometry" />
+        </mxCell>
+        <mxCell id="33" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="721.25" y="540" as="sourcePoint" />
+            <mxPoint x="901.25" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="34" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Ketiadaan Barikade Pemisah:&lt;/b&gt;&lt;br&gt;Tidak ada separator fisik pemisah koridor peserta &amp; penonton" vertex="1">
+          <mxGeometry height="38" width="165" x="711.25" y="543" as="geometry" />
+        </mxCell>
+        <mxCell id="35" edge="1" parent="1" style="endArrow=none;html=1;strokeWidth=1.5;strokeColor=light-dark(#0F172A,#000000);endSize=6;endFill=0;">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="776.25" y="465" as="sourcePoint" />
+            <mxPoint x="956.25" y="465" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="36" parent="1" style="text;html=1;rounded=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontFamily=Helvetica;spacingLeft=6;spacingRight=6;strokeWidth=1;" value="&lt;b&gt;Konsentrasi Titik Teduh:&lt;/b&gt;&lt;br&gt;Terik siang picu penonton berjejal di pohon pinggir jalan" vertex="1">
+          <mxGeometry height="38" width="152.5" x="771.25" y="469" as="geometry" />
+        </mxCell>
+        <mxCell id="cXUJsnmT9wgxP0K50GMg-38" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=light-dark(#FFFFFF,#FFFFFF);align=center;labelPosition=center;verticalLabelPosition=middle;verticalAlign=middle;" value="&lt;b&gt;&lt;font style=&quot;font-size: 8px; color: light-dark(rgb(15, 23, 42), rgb(0, 0, 0));&quot;&gt;AKIBAT / PROBLEM:&lt;/font&gt;&lt;/b&gt;&lt;div&gt;&lt;font style=&quot;font-size: 8px;&quot;&gt;&lt;span style=&quot;color: light-dark(rgb(15, 23, 42), rgb(0, 0, 0));&quot;&gt;&lt;font&gt;Kemacetan &amp;amp; Bottleneck Aliran Massa Karnaval Sepeda&lt;/font&gt;&lt;br&gt;&lt;/span&gt;&lt;font style=&quot;color: light-dark(rgb(15, 23, 42), rgb(0, 0, 0));&quot;&gt;Throughput Rute Tercekik Drastis &amp;amp; Terjadi Penumpukan Aliran Menuju Finish (Stadion R.M. Said)&lt;/font&gt;&lt;/font&gt;&lt;b style=&quot;color: light-dark(rgb(15, 23, 42), rgb(0, 0, 0));&quot;&gt;&lt;/b&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="89" width="130" x="1082" y="380.25" as="geometry" />
+        </mxCell>
+        <mxCell id="cXUJsnmT9wgxP0K50GMg-40" parent="1" style="rounded=0;whiteSpace=wrap;html=1;strokeColor=none;fillColor=none;fontStyle=1" value="&lt;span style=&quot;color: rgb(15, 23, 42);&quot;&gt;&lt;font&gt;MACHINE &amp;amp; MATERIAL (Dimensi Objek)&lt;/font&gt;&lt;/span&gt;" vertex="1">
+          <mxGeometry height="23" width="231.25" x="610" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="cXUJsnmT9wgxP0K50GMg-41" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;fillColor=none;strokeColor=none;fillColor=#FFE6CC;strokeColor=#D79B00;strokeWidth=2.5;" value="&lt;font style=&quot;font-size: 10px;&quot;&gt;&lt;b style=&quot;color: rgb(30, 41, 59);&quot;&gt;Dimensi Hiasan Ekstra Lebar:&lt;/b&gt;&lt;br style=&quot;color: rgb(30, 41, 59);&quot;&gt;&lt;span style=&quot;color: rgb(30, 41, 59);&quot;&gt;Sayap kupu-kupu raksasa &amp;amp; replika kapal memakan 2-3 lajur&lt;/span&gt;&lt;/font&gt;" vertex="1">
+          <mxGeometry height="42" width="152.5" x="650" y="191" as="geometry" />
+        </mxCell>
+      <mxCell id="fokus1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D79B00;strokeColor=#D79B00;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" value="FOKUS 1" vertex="1"><mxGeometry height="18" width="70" x="650" y="171" as="geometry" /></mxCell><mxCell id="fokus2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D79B00;strokeColor=#D79B00;fontColor=#FFFFFF;fontSize=10;fontStyle=1;align=center;verticalAlign=middle;" value="FOKUS 2" vertex="1"><mxGeometry height="18" width="70" x="333" y="598" as="geometry" /></mxCell><mxCell id="legend" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;fontSize=10;fillColor=#FFFFFF;strokeColor=#0F172A;spacingLeft=6;" value="&lt;b&gt;Keterangan&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#D79B00&quot;&gt;&lt;b&gt;Kotak oranye = 2 fokus akar masalah model&lt;/b&gt;&lt;/font&gt;&lt;br&gt;FOKUS 1 (Machine/Material): hiasan besar mempersempit lebar efektif jalan, menentukan capacity tiap edge. Paling terasa di Jl. Cipto Mangun Kusumo (~4 m).&lt;br&gt;FOKUS 2 (Method): atraksi di depan panggung kehormatan, Jl. Lawu edge 7&amp;rarr;8, dimodelkan sebagai event DYNAMIC_EDGE_CAPACITY.&lt;br&gt;Catatan: ukuran hiasan, lama henti atraksi, dan penonton di badan jalan adalah asumsi (bukan dari berita)." vertex="1"><mxGeometry height="150" width="260" x="1000" y="560" as="geometry" /></mxCell></root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
