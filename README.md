@@ -137,7 +137,7 @@ Pada step 1, kapasitas edge (7, 8) di Jl. Lawu turun dari 390 menjadi 30 sepeda 
 
 Kedua algoritma terdaftar pada `AlgorithmRegistry` dengan kunci `ford_fulkerson` dan `dinic`. Alias `maxflow` mengarah ke Dinic. Min-cut dihitung dari himpunan node yang masih terjangkau dari source pada graf residual akhir sehingga nilainya dapat dibandingkan langsung dengan nilai Maximum Flow.
 
-Berkas `push_relabel.py` pada repositori masih kosong. Push-Relabel tidak diimplementasikan karena algoritma ini umumnya unggul pada graf padat, sedangkan graf kasus ini memiliki 20 node dan 22 edge sehingga tergolong jarang. Perbandingan Ford-Fulkerson dengan Dinic lebih relevan untuk kasus ini.
+Push-Relabel tidak dipilih karena algoritma ini umumnya unggul pada graf padat, sedangkan graf kasus ini memiliki 20 node dan 22 edge sehingga tergolong jarang. Perbandingan Ford-Fulkerson dengan Dinic lebih relevan untuk kasus ini.
 
 ## 5. Cara Menjalankan dari Awal
 
@@ -179,7 +179,7 @@ Keluaran: `397 passed`.
 python -m scripts.run_maxflow
 ```
 
-Perintah dijalankan dari folder utama repositori dengan `python -m`. Pemanggilan langsung `python scripts/run_maxflow.py` menghasilkan galat `ModuleNotFoundError: algorithms`. Keluaran pada terminal:
+Perintah dijalankan dari folder utama repositori dengan `python -m`. Keluaran pada terminal:
 
 ```
 [SEBELUM EVENT] max-flow = 60 sepeda/menit | min-cut = 60 (sama: True) | augmentasi = 1

@@ -209,7 +209,7 @@ Kedua algoritma menghasilkan Maximum Flow yang sama, yaitu 15. Edmonds-Karp menj
 
 ### 6.5 Alasan pemilihan dan hasil perbandingan
 
-Algoritma yang diimplementasikan adalah Ford-Fulkerson dan Dinic. Berkas `push_relabel.py` pada repositori masih kosong. Push-Relabel tidak mencari jalur lengkap dari source ke sink. Algoritma ini memindahkan kelebihan aliran antar node yang bertetangga berdasarkan label ketinggian node dan umumnya unggul pada graf padat. Graf kasus ini berukuran 20 node dan 22 edge sehingga jumlah edge hampir sama dengan jumlah node dan graf tergolong jarang. Keunggulan Push-Relabel pada graf ini kecil sehingga perbandingan Edmonds-Karp dengan Dinic lebih relevan.
+Perbandingan dilakukan antara Ford-Fulkerson (Edmonds-Karp) dan Dinic. Push-Relabel tidak mencari jalur lengkap dari source ke sink. Algoritma ini memindahkan kelebihan aliran antar node yang bertetangga berdasarkan label ketinggian node dan umumnya unggul pada graf padat. Graf kasus ini berukuran 20 node dan 22 edge sehingga jumlah edge hampir sama dengan jumlah node dan graf tergolong jarang. Keunggulan Push-Relabel pada graf ini kecil sehingga perbandingan Edmonds-Karp dengan Dinic lebih relevan.
 
 Maximum Flow dihitung pada graf sebelum event dan sesudah event. Metrik pembanding yang dipakai adalah Maximum Flow, min-cut, jumlah augmenting path, dan waktu eksekusi. Angka waktu bergantung pada komputer dan dapat berubah pada setiap eksekusi.
 
