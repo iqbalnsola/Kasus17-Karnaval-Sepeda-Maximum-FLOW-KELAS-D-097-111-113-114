@@ -24,7 +24,7 @@ Kelas D, Politeknik Negeri Bandung. Mata kuliah Matematika Diskrit Lanjut.
 | Justifikasi kapasitas | `docs/justifikasi_kapasitas.md` |
 | Dokumen kasus | `docs/dokumen_kasus.md` |
 | Hasil benchmark | `output/benchmark_maxflow.md` |
-| Video YouTube | (isi link) |
+| Video YouTube | https://youtu.be/QIXFgse7gRY |
 
 ## 1. Latar Belakang Isu
 
